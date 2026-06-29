@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "LeetNote",
+  "version": "1.0",
+  "description": "Save notes and code from the web",
+  "action": {
+    "default_popup": "index.html"
+  },
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "identity"
+  ],
+  "oauth2": {
+    "client_id": "466095376369-qk0lp7rjj6du6mlil4aluhh7114ohpl7.apps.googleusercontent.com",
+    "scopes": ["https://www.googleapis.com/auth/userinfo.profile"]
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ]
+}

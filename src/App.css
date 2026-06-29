@@ -1,0 +1,828 @@
+/* --- Base Styles --- */
+body {
+  width: 500px;
+  /* Expanded to 500px to fit everything comfortably */
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background-color: #f9fafb;
+  min-height: 500px;
+}
+
+.app-container {
+  padding: 15px;
+  min-height: 100vh;
+}
+
+/* --- Header --- */
+.header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid #e5e7eb;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+}
+
+.header-container h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: royalblue;
+}
+
+/* --- Search & Filter Bar --- */
+.search-bar-container {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.search-input {
+  flex: 1;
+}
+
+.filter-btn {
+  background-color: white;
+  color: #555;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover {
+  background-color: #f3f4f6;
+}
+
+.filter-btn.active {
+  background-color: #fbbf24;
+  color: white;
+  border-color: #fbbf24;
+}
+
+/* --- Input Area & Markdown Toolbar --- */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.markdown-toolbar {
+  display: flex;
+  gap: 6px;
+}
+
+.format-btn {
+  background-color: white;
+  color: #374151;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 0.85rem;
+  font-family: monospace;
+  cursor: pointer;
+  transition: all 0.15s;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.format-btn:hover {
+  background-color: #f3f4f6;
+  border-color: #d1d5db;
+  transform: translateY(-1px);
+}
+
+.textarea-container {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.note-textarea {
+  flex-grow: 1;
+  background-color: white;
+  border: 1px solid #f3f4f6;
+  border-radius: 8px;
+  padding: 10px 14px;
+  outline: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s;
+  color: black;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 40px;
+}
+
+.note-textarea:hover,
+.note-textarea:focus {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.add-task-btn {
+  height: 42px;
+  /* Matches roughly 1 row of textarea */
+}
+
+input {
+  flex-grow: 1;
+  background-color: white;
+  border: 1px solid #f3f4f6;
+  border-radius: 8px;
+  padding: 10px 14px;
+  outline: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s;
+  color: black;
+}
+
+input:hover {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+input:focus {
+  outline: none;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+button {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  box-shadow: none;
+}
+
+button:hover {
+  background-color: rgb(27, 133, 255);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.loginbtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: white;
+  color: #555;
+  border: 1px solid #ccc;
+  width: 100%;
+}
+
+.loginbtn:hover {
+  background-color: white;
+  color: #2563eb;
+  border-color: #2563eb;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+}
+
+
+/* --- Task List --- */
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.task-item {
+  background-color: white;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid #f3f4f6;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  cursor: grab;
+  transition: transform 0.1s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+}
+
+.task-item:hover {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.task-item:active {
+  cursor: grabbing;
+  transform: scale(0.98);
+}
+
+.task-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.drag-handle {
+  color: #9ca3af;
+  margin-top: 2px;
+  opacity: 0.5;
+  transition: opacity 0.2s;
+}
+
+.task-item:hover .drag-handle {
+  opacity: 1;
+}
+
+/* --- Markdown & Context Links --- */
+.markdown-body {
+  flex-grow: 1;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #374151;
+  text-align: left;
+  overflow-wrap: break-word;
+  /* Breaks long continuous words so they don't overflow */
+  min-width: 0;
+  /* Prevents flex blowout from long pre blocks */
+}
+
+.markdown-body pre {
+  background-color: var(--code-bg, #f4f3ec);
+  padding: 10px;
+  border-radius: 8px;
+  overflow-x: auto;
+  /* Allows horizontal scrolling for long code */
+  overflow-y: auto;
+  margin: 10px 0;
+}
+
+.markdown-body pre code {
+  display: block;
+  background-color: transparent;
+  padding: 0;
+  color: inherit;
+  font-size: 0.85rem;
+}
+
+.markdown-body p {
+  margin: 0;
+}
+
+.markdown-body p:not(:last-child) {
+  margin-bottom: 8px;
+}
+
+.markdown-body strong {
+  color: #111827;
+}
+
+.context-link-container {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+  gap: 8px;
+  /* Handles spacing perfectly */
+}
+
+.task-context {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: #6b7280;
+  background-color: #f9fafb;
+  padding: 4px 10px;
+  border-radius: 6px;
+  text-decoration: none;
+  border: 1px solid #f3f4f6;
+  transition: all 0.2s;
+  flex: 1;
+  /* Takes up only the available remaining space */
+  min-width: 0;
+  /* Crucial: allows the text to shrink */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.task-actions {
+  display: flex;
+  align-items: center;
+  /* Vertically centers the star and handle together */
+  gap: 8px;
+  /* Adds a nice consistent space between the star and the handle */
+  margin-top: 2px;
+  /* Keeps the whole group aligned with the top line of your text */
+}
+
+.task-context:hover {
+  background-color: #eff6ff;
+  color: #2563eb;
+  border-color: #bfdbfe;
+}
+
+/* --- Star Button Styles --- */
+.star-btn {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  /* Kills any hidden white shadows */
+  outline: none !important;
+  /* Kills browser click outlines */
+  padding: 0 !important;
+  margin-top: 2px;
+  cursor: pointer;
+  color: #d1d5db;
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.star-btn svg {
+  width: 16px;
+  height: 16px;
+  transition: fill 0.2s, color 0.2s;
+  fill: transparent;
+}
+
+/* --- Kills the white/blue background on all interactions --- */
+.star-btn:hover,
+.star-btn:focus,
+.star-btn:active {
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  transform: scale(1.1);
+}
+
+.star-btn:hover svg {
+  fill: #facc15;
+  color: #facc15;
+}
+
+/* --- When the Star is Active (Important) --- */
+.star-btn.star-active {
+  color: #fbbf24;
+  transform: scale(1.15);
+}
+
+.star-btn.star-active svg {
+  fill: #fbbf24;
+}
+
+/* --- Subtle Highlight for Important Items --- */
+.task-item.item-important {
+  border-left: 4px solid #fbbf24;
+  background-color: #fffdf5;
+  animation: slideInSoft 0.4s ease-out forwards;
+}
+
+@keyframes slideInSoft {
+  0% {
+    opacity: 0.5;
+    transform: translateY(-10px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- Delete Button Styles --- */
+.delete-btn {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  padding: 0 !important;
+  margin-top: 2px;
+  cursor: pointer;
+  color: #d1d5db;
+  /* Light gray */
+  opacity: 0.4;
+  /* Faded by default to keep UI clean */
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.2s, color 0.2s;
+}
+
+.delete-btn svg {
+  width: 16px;
+  height: 16px;
+  transition: stroke 0.2s;
+}
+
+/* Make it fully visible when hovering over the task itself */
+.task-item:hover .delete-btn {
+  opacity: 1;
+}
+
+/* Kills backgrounds and makes it RED when interacting with it */
+.delete-btn:hover,
+.delete-btn:focus,
+.delete-btn:active {
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  transform: scale(1.1);
+  color: #ef4444;
+  /* Red color */
+}
+
+.delete-btn:hover svg {
+  stroke: #ef4444;
+  /* Turns the SVG lines red */
+}
+
+/* Difficulty Badges */
+.difficulty-badge {
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 12px;
+  margin-left: 10px;
+  font-weight: 600;
+  text-transform: capitalize;
+  flex-shrink: 0;
+  /* Protects the badge shape */
+  white-space: nowrap;
+  /* Prevents text from breaking */
+}
+
+.difficulty-easy {
+  color: #00b8a3;
+  background: rgba(0, 184, 163, 0.1);
+}
+
+.difficulty-medium {
+  color: #ffc01e;
+  background: rgba(255, 192, 30, 0.1);
+}
+
+.difficulty-hard {
+  color: #ff375f;
+  background: rgba(255, 55, 95, 0.1);
+}
+
+/* Edit Mode Input */
+.edit-input {
+  width: 100%;
+  padding: 5px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-right: 5px;
+}
+
+.save-edit-btn {
+  padding: 5px 10px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.edit-btn {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  padding: 0 !important;
+  margin-top: 2px;
+  cursor: pointer;
+  color: #d1d5db;
+  /* Light gray */
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.2s, color 0.2s;
+}
+
+.edit-btn:hover {
+  background: transparent !important;
+  box-shadow: 0 1px 3px -1px rgba(0, 0, 0, 0.1) !important;
+  outline: none !important;
+  transform: scale(1.5);
+}
+
+/* --- FOLDERS UI & TAGS --- */
+.tags-bar {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  margin-bottom: 15px;
+  border-bottom: 1px solid #eaeaea;
+}
+
+.tags-bar::-webkit-scrollbar {
+  height: 4px;
+}
+
+.tags-bar::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 4px;
+}
+
+.tag-pill {
+  padding: 4px 10px;
+  border-radius: 12px;
+  border: 1px solid #d8b4fe;
+  background-color: #faf5ff !important;
+  color: #9333ea;
+  font-weight: 500;
+  font-size: 0.8rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.tag-pill:hover {
+  background-color: #f3e8ff !important;
+  transform: translateY(-1px);
+}
+
+.tag-pill.active {
+  background-color: #9333ea !important;
+  color: white;
+  box-shadow: 0 2px 4px rgba(147, 51, 234, 0.3);
+}
+
+.tag-badge {
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: 600;
+  color: #9333ea;
+  background: rgba(147, 51, 234, 0.1);
+  border: 1px solid rgba(147, 51, 234, 0.2);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.tag-badge:hover {
+  background: rgba(147, 51, 234, 0.2);
+}
+
+.folders-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 15px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #eaeaea;
+}
+
+.folder-pills {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 5px;
+}
+
+/* Hide scrollbar for a cleaner look */
+.folder-pills::-webkit-scrollbar {
+  height: 4px;
+}
+
+.folder-pills::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 4px;
+}
+
+.folder-pill-container {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.folder-pill {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: none;
+  background-color: white !important;
+  color: #555;
+  font-weight: 500;
+  font-size: 0.9rem;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+}
+
+.folder-pill:hover {
+  background-color: white !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  transform: scale(1.1);
+}
+
+.folder-pill.active {
+  background-color: white !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  color: #28A745;
+  font-weight: 600;
+}
+
+/* --- NEW FOLDER BUTTONS (Close and Delete) --- */
+.folder-actions-group {
+  display: flex;
+  align-items: center;
+  background: #f0f0f0;
+  border-radius: 0 6px 6px 0;
+  margin-left: -5px;
+  /* Overlaps slightly with the pill for a connected look */
+  padding: 0 4px;
+}
+
+.folder-action-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  padding: 4px 6px;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.folder-action-btn.close {
+  color: #555;
+}
+
+.folder-action-btn.delete {
+  color: #ff375f;
+  font-size: 1rem;
+  /* Slightly larger for the emoji */
+}
+
+.folder-action-btn:hover {
+  background: #e0e0e0;
+}
+
+/* --- DROPDOWN FOR MOVING NOTES --- */
+.task-folder-select {
+  padding: 4px 6px;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+  background-color: #f9f9f9;
+  font-size: 0.75rem;
+  color: #555;
+  cursor: pointer;
+  outline: none;
+}
+
+.task-folder-select:hover {
+  border-color: #bbb;
+}
+
+.create-folder-container {
+  display: flex;
+  gap: 8px;
+  /* Slightly increased gap so the picker has room */
+  align-items: center;
+  align-content: flex-start;
+  /* Prevents vertical stretching */
+}
+
+/* Fix the flat color picker */
+.folder-color-picker {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  width: 24px !important;
+  height: 24px !important;
+  flex: 0 0 24px !important;
+  /* Forces it to stay a square */
+  padding: 0;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  cursor: pointer;
+  background-color: transparent;
+}
+
+.folder-color-picker::-webkit-color-swatch {
+  border: none;
+  border-radius: 2px;
+}
+
+/* The new Folder Dropdown that looks like a Badge */
+.folder-badge-select {
+  background-color: #f4f4f4;
+  border: 1px solid #e0e0e0;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  color: #555;
+  cursor: pointer;
+  font-weight: 600;
+  outline: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  text-align: center;
+  white-space: nowrap;
+  /* Prevents text from breaking */
+}
+
+.folder-badge-select:hover {
+  background-color: #e5e5e5;
+  border-color: #ccc;
+}
+
+.folder-input {
+  flex: 1;
+  padding: 6px 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+.folder-add-btn {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* --- Bottom Row Layout Fixes --- */
+.task-content-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  gap: 10px;
+  padding-left: 34px;
+  /* Aligns perfectly with the text above it */
+  box-sizing: border-box;
+  /* CRITICAL: This stops the dropdown from breaking out of the card */
+  width: 100%;
+}
+
+.task-badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* --- LOGIN SCREEN --- */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #f9fafb;
+}
+
+.login-card {
+  background: white;
+  padding: 40px 30px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  text-align: center;
+  width: 80%;
+  max-width: 350px;
+}
+
+.login-card h2 {
+  margin: 0 0 10px 0;
+  color: royalblue;
+  font-size: 1.5rem;
+}
+
+.login-card p {
+  color: #6b7280;
+  font-size: 0.9rem;
+  margin-bottom: 25px;
+}
+
+.login-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.login-card input {
+  padding: 12px;
+  font-size: 1rem;
+  text-align: center;
+}
+
+.login-card button {
+  padding: 12px;
+  font-size: 1rem;
+}
+
+/* Logout Button */
+.logout-btn {
+  background-color: transparent;
+  color: #ef4444;
+  border: 1px solid #ef4444;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  box-shadow: none;
+}
+
+.logout-btn:hover {
+  background-color: #fef2f2;
+  color: #dc2626;
+  border-color: #dc2626;
+  box-shadow: none;
+}
