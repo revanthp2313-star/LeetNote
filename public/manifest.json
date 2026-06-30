@@ -1,5 +1,6 @@
 {
   "manifest_version": 3,
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAjbIDOGKzSoV7yWsXwfYBc3BOyzRfOYG18rokD6dgymbv5IEsSN8oa2VqZFJxhJjNq3cARe0Xsj4HdLPgUORAOJ8/aS5QRupMvWwgG8Ih6fN5rBFP8tu8s3wyXh93PC/hJOIYdt4C67F/1WNNplUkicUiggcYbm4m0wgA8cERf62NcaD2KnJou5bctz5YR2MZgPCkuHd/F1VU5EXnRxchAykvmdLRvpbQlE8NMyDu44bbyLOnrU46b8FVTYjGrXNTe/v8BxvvglUYICnkKtqM7SakYQBDjWKFKD1jsdWQ1iIHFI5DL1KYH0eZVhwA7kmCB54U2Y0tCW8vd3uTJ9ok4QIDAQAB",
   "name": "LeetNote",
   "version": "1.0",
   "description": "Save notes and code from the web",
@@ -13,7 +14,7 @@
     "identity"
   ],
   "oauth2": {
-    "client_id": "466095376369-qk0lp7rjj6du6mlil4aluhh7114ohpl7.apps.googleusercontent.com",
+    "client_id": "466095376369-4f4mi4bvnoda71fa6dcqf7p808lmb1pu.apps.googleusercontent.com",
     "scopes": ["https://www.googleapis.com/auth/userinfo.profile"]
   },
   "background": {
