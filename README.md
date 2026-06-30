@@ -16,6 +16,11 @@ A Chrome extension that injects a React-based sidebar into LeetCode to scrape pr
   - Description: Handles message passing between the injected sidebar and Chrome's Local Storage.
 
 **Installation & Build**
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/revanthp2313-star/LeetNote
+   cd LeetNote
+   ```
 
 ```bash
 # Install dependencies
@@ -44,4 +49,4 @@ Open Chrome and navigate to `chrome://extensions`. Enable **Developer Mode** and
 - All scraped data is stored locally in the browser using `chrome.storage.local`.
 - No data is sent to external servers by default.
 
-Generated on: 2025-12-23
+
