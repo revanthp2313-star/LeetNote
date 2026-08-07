@@ -7,22 +7,27 @@ export default function Sidebar() {
   const [scrapedData, setScrapedData] = useState(null);
 
   useEffect(() => {
-    let intervalId;
+    let observer;
     if (isOpen) {
       scrapeLeetCode();
       
-      // Handle LeetCode SPA routing (auto-update when URL changes)
       let lastUrl = window.location.href;
-      intervalId = setInterval(() => {
+      const titleNode = document.querySelector('title');
+      
+      observer = new MutationObserver(() => {
         if (window.location.href !== lastUrl) {
           lastUrl = window.location.href;
-          // Wait 1.5s for LeetCode's DOM to finish rendering the new problem
           setTimeout(() => scrapeLeetCode(), 1500);
         }
-      }, 1000);
+      });
+
+      if (titleNode) {
+        observer.observe(titleNode, { childList: true });
+      }
     }
+    
     return () => {
-      if (intervalId) clearInterval(intervalId);
+      if (observer) observer.disconnect();
     };
   }, [isOpen]);
 
